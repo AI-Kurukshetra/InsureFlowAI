@@ -66,15 +66,15 @@ InsureFlow AI is a multi-tenant personal auto insurance platform built with Next
 - Claims adjuster dashboard: claims queue and processing activity
 
 ## Repository Guide
-- [app](/D:/AI-Hackathon/BriteCore-Clone/app): App Router pages and API routes
-- [components](/D:/AI-Hackathon/BriteCore-Clone/components): UI, forms, dashboards, documents, auth, and marketing components
-- [lib](/D:/AI-Hackathon/BriteCore-Clone/lib): Supabase clients, domain services, auth/RBAC, queries, AI logic
-- [supabase/migrations](/D:/AI-Hackathon/BriteCore-Clone/supabase/migrations): schema and RLS migrations
-- [supabase/seed/seed.sql](/D:/AI-Hackathon/BriteCore-Clone/supabase/seed/seed.sql): synthetic carrier, policyholder, policy, claim, invoice, payment, and auth seed data
-- [docs/system-architecture.md](/D:/AI-Hackathon/BriteCore-Clone/docs/system-architecture.md)
-- [docs/database-schema.md](/D:/AI-Hackathon/BriteCore-Clone/docs/database-schema.md)
-- [docs/rls-policies.md](/D:/AI-Hackathon/BriteCore-Clone/docs/rls-policies.md)
-- [docs/deployment-vercel.md](/D:/AI-Hackathon/BriteCore-Clone/docs/deployment-vercel.md)
+- [app](/app): App Router pages and API routes
+- [components](/components): UI, forms, dashboards, documents, auth, and marketing components
+- [lib](/lib): Supabase clients, domain services, auth/RBAC, queries, AI logic
+- [supabase/migrations](/supabase/migrations): schema and RLS migrations
+- [supabase/seed/seed.sql](/supabase/seed/seed.sql): synthetic carrier, policyholder, policy, claim, invoice, payment, and auth seed data
+- [docs/system-architecture.md](/system-architecture.md)
+- [docs/database-schema.md](/database-schema.md)
+- [docs/rls-policies.md](/rls-policies.md)
+- [docs/deployment-vercel.md](/deployment-vercel.md)
 
 ## Environment Variables
 Create `.env.local` with at least:
@@ -88,18 +88,6 @@ SUPABASE_SERVICE_ROLE_KEY=...
 Notes:
 - Normal application reads and writes use the anon key plus Supabase Auth so RLS is enforced.
 - The service role client is still used for privileged flows such as invite/admin operations where required.
-
-## Database Setup
-Apply migrations in order:
-- [001_init.sql](/D:/AI-Hackathon/BriteCore-Clone/supabase/migrations/001_init.sql)
-- [002_auth_rls_fix.sql](/D:/AI-Hackathon/BriteCore-Clone/supabase/migrations/002_auth_rls_fix.sql)
-- [003_customer_ownership_rls_fix.sql](/D:/AI-Hackathon/BriteCore-Clone/supabase/migrations/003_customer_ownership_rls_fix.sql)
-- [004_claims_customer_insert_policy_fix.sql](/D:/AI-Hackathon/BriteCore-Clone/supabase/migrations/004_claims_customer_insert_policy_fix.sql)
-- [005_agent_invoice_write.sql](/D:/AI-Hackathon/BriteCore-Clone/supabase/migrations/005_agent_invoice_write.sql)
-- [006_policy_lifecycle_workflows.sql](/D:/AI-Hackathon/BriteCore-Clone/supabase/migrations/006_policy_lifecycle_workflows.sql)
-
-Then apply the seed file:
-- [seed.sql](/D:/AI-Hackathon/BriteCore-Clone/supabase/seed/seed.sql)
 
 ## Local Development
 1. Install dependencies:
