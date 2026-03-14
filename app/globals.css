@@ -1,0 +1,46 @@
+﻿@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 210 40% 98%;
+  --foreground: 222 47% 11%;
+  --card: 0 0% 100%;
+  --card-foreground: 222 47% 11%;
+  --primary: 202 89% 41%;
+  --primary-foreground: 210 40% 98%;
+  --secondary: 198 33% 94%;
+  --secondary-foreground: 222 47% 11%;
+  --muted: 210 16% 93%;
+  --muted-foreground: 215 16% 40%;
+  --accent: 34 94% 91%;
+  --accent-foreground: 24 73% 30%;
+  --border: 214 22% 86%;
+  --input: 214 22% 86%;
+  --ring: 202 89% 41%;
+  --destructive: 0 72% 51%;
+  --success: 142 72% 35%;
+  --warning: 32 95% 44%;
+  --info: 202 89% 41%;
+  --font-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --font-body: "Segoe UI", "Inter", "Helvetica Neue", Arial, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-background text-foreground antialiased;
+  font-family: var(--font-body);
+  background-image: radial-gradient(circle at top left, rgba(14, 165, 233, 0.12), transparent 28%),
+    radial-gradient(circle at right center, rgba(251, 191, 36, 0.12), transparent 22%);
+}
+
+::selection {
+  background: rgba(14, 165, 233, 0.22);
+}
+
+* {
+  @apply border-border;
+}
